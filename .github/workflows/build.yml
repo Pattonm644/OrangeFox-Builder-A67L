@@ -13,21 +13,23 @@ jobs:
           sudo docker image prune --all --force
           df -h
 
-      - name: Install Dependencies
+      -name: Install Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y git-core gnupg flex bison build-essential zip curl zlib1g-dev \
             libc6-dev-i386 libncurses5 x11proto-core-dev libx11-dev lib32z1-dev libgl1-mesa-dev \
-            libxml2-utils xsltproc unzip fontconfig python3 python-is-python3 aria2 ccache
+            libxml2-utils xsltproc unzip fontconfig python3 python-is-python3 aria2 ccache repo
 
       - name: Configure Git & Repo Tool
         run: |
           git config --global user.name "Pattonm644"
           git config --global user.email "pattonm644@gmail.com"
           mkdir -p ~/bin
-          curl https://googleapis.com > ~/bin/repo
+          git clone https://googlesource.com ~/git-repo
+          cp ~/git-repo/repo ~/bin/repo
           chmod a+x ~/bin/repo
           echo "$HOME/bin" >> $GITHUB_PATH
+          
 
       - name: Sync OrangeFox 12.1 Manifest
         run: |
