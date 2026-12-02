@@ -36,9 +36,9 @@ jobs:
           mkdir -p ~/fox_12.1
           cd ~/fox_12.1
           git config --global user.name "Pattonm644"
-          git config --global user.email "pattonm644@users.noreply.github.com"
+          git config --global user.email "pattonm644@://github.com"
           repo init --depth=1 -u https://gitlab.com -b fox_12.1
-          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
 
       - name: Clone FOXXD A67L Device Tree
         run: |
@@ -59,4 +59,3 @@ jobs:
         with:
           name: OrangeFox-A67L-vendor_boot
           path: ~/fox_12.1/out/target/product/A67L/vendor_boot.img
-          
